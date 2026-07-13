@@ -37,6 +37,9 @@ export const TRIPS_STORAGE_KEY = 'cab-booking:trips'
 /** Schema version for persisted data, so a future format change can be migrated or discarded safely. */
 export const STORAGE_SCHEMA_VERSION = 1
 
+/** Product name. Defined once so the header, title, and copy cannot disagree. */
+export const APP_NAME = 'Wayfare'
+
 /** Route paths, referenced by the router and by every navigation link. */
 export const ROUTES = {
   book: '/',

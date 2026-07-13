@@ -29,9 +29,19 @@
 }
 
 .app__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 18px;
   font-weight: 600;
+  letter-spacing: -0.2px;
   color: var(--text-h);
+}
+
+.logo {
+  display: block;
+  border-radius: 7px;
+  flex-shrink: 0;
 }
 
 .app__nav {

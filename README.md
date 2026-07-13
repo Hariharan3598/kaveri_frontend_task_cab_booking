@@ -1,4 +1,4 @@
-# Kaveri Cabs — Cab Booking Application
+# Wayfare — Cab Booking Application
 
 A cab booking app built with React 19, TypeScript, and Vite. It runs entirely against
 mock JSON data — no backend required.

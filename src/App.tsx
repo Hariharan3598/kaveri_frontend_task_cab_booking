@@ -1,7 +1,8 @@
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import './App.css'
 import { ErrorBoundary } from './components/common/ErrorBoundary'
-import { ROUTES } from './constants/app'
+import { Logo } from './components/common/Logo'
+import { APP_NAME, ROUTES } from './constants/app'
 import { TripProvider } from './context/TripProvider'
 import { BookRidePage } from './pages/BookRidePage'
 import { TripHistoryPage } from './pages/TripHistoryPage'
@@ -20,7 +21,8 @@ const App = () => (
         <div className="app">
           <header className="app__header">
             <p className="app__brand">
-              <span aria-hidden="true">🚕</span> Kaveri Cabs
+              <Logo />
+              <span>{APP_NAME}</span>
             </p>
 
             {/* NavLink sets `aria-current` automatically, so a screen reader
