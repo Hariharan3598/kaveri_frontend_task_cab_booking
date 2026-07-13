@@ -1,184 +1,753 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/**
+ * Cab booking application styles.
+ *
+ * Mobile-first: the base rules target a phone, and the single breakpoint at
+ * 720px widens the layout for tablet and desktop. Class names follow a BEM-style
+ * block__element--modifier convention consistently across every component.
+ */
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
+/* -------------------------------------------------------------------------- */
+/* Shell                                                                      */
+/* -------------------------------------------------------------------------- */
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
+.app {
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
 }
 
-#next-steps {
+.app__header {
   display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.app__brand {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-h);
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
+.app__nav {
   display: flex;
   gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.app__nav-link {
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 15px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.ticks {
-  position: relative;
+.app__nav-link:hover {
+  background: var(--neutral-bg);
+}
+
+/* Set by NavLink on the active route. */
+.app__nav-link[aria-current='page'] {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.app__main {
+  flex: 1;
+  padding: 20px 16px 48px;
+}
+
+.page {
   width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.page__title {
+  font-size: 26px;
+  letter-spacing: -0.4px;
+}
+
+.page__loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.page__error,
+.trip-actions__error,
+.active-trip__error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+@media (min-width: 720px) {
+  .app__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .app__main {
+    padding: 32px;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .page__title {
+    font-size: 32px;
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Buttons                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  /* Meets the 44px minimum touch target, so the button is comfortably tappable. */
+  min-height: 44px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--accent-h);
+}
+
+.button--secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-h);
+}
+
+.button--secondary:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button--danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.button--danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: var(--surface);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+.button--ghost:hover:not(:disabled) {
+  background: var(--neutral-bg);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Spinner                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.spinner {
+  display: inline-flex;
+  align-items: center;
+}
+
+.spinner__circle {
+  display: block;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: spinner-rotate 0.7s linear infinite;
+}
+
+.spinner--medium .spinner__circle {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+
+.spinner--small .spinner__circle {
+  width: 15px;
+  height: 15px;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Badge                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.badge--success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge--danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.badge--neutral {
+  background: var(--neutral-bg);
+  color: var(--neutral);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Empty / error state                                                        */
+/* -------------------------------------------------------------------------- */
+
+.state-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.state-message--error {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.state-message__title {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.state-message__description {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Form fields                                                                */
+/* -------------------------------------------------------------------------- */
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.booking-form__route {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.field__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+  padding: 0;
+}
+
+.field__control {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.field__control:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field__control--invalid {
+  border-color: var(--danger);
+}
+
+.field__error {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+@media (min-width: 720px) {
+  .booking-form__route {
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Ride type selector                                                         */
+/* -------------------------------------------------------------------------- */
+
+.ride-types {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ride-types__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ride-type {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ride-type:hover {
+  border-color: var(--accent);
+}
+
+.ride-type--selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/*
+ * The radio stays in the accessibility tree and remains focusable and
+ * keyboard-operable — it is not `display: none`, which would remove it entirely.
+ */
+.ride-type__input {
+  margin-top: 4px;
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.ride-type__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ride-type__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ride-type__label {
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 15px;
+}
+
+.ride-type__fare {
+  font-weight: 700;
+  color: var(--text-h);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.ride-type__description {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ride-type__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ride-type__surge {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Fare breakdown                                                             */
+/* -------------------------------------------------------------------------- */
+
+.fare {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fare__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fare__title {
+  font-size: 15px;
+}
+
+.fare__route-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.fare__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fare__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.fare__line dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.fare__line--surge dd {
+  color: var(--danger);
+}
+
+.fare__line--note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.fare__line--total {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Active trip                                                                */
+/* -------------------------------------------------------------------------- */
+
+.active-trip {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.active-trip__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.active-trip__route,
+.trip-card__route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 15px;
+}
+
+.active-trip__arrow,
+.trip-card__arrow {
+  color: var(--text-muted);
+}
+
+.active-trip__ride-type {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.active-trip__searching {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--info-bg);
+  border-radius: var(--radius-sm);
+  color: var(--info);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.active-trip__note,
+.trip-card__note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Driver                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.driver {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--accent-bg);
+  border-radius: var(--radius);
+}
+
+.driver__identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.driver__name {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.driver__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 14px;
+}
+
+.driver__details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.driver__detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.driver__detail dt {
+  color: var(--text-muted);
+}
+
+.driver__detail dd {
+  color: var(--text-h);
+  text-align: right;
+}
+
+.driver__plate {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Trip history                                                               */
+/* -------------------------------------------------------------------------- */
+
+.trip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.trip-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trip-card__timestamp {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.trip-card__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.trip-card__detail {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.trip-card__detail dt {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.trip-card__detail dd {
+  color: var(--text-h);
+}
+
+.trip-card__detail--fare dd {
+  font-weight: 700;
+}
+
+@media (min-width: 720px) {
+  .trip-card__details {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .driver__details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .driver__detail {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .driver__detail dd {
+    text-align: left;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Trip actions                                                               */
+/* -------------------------------------------------------------------------- */
+
+.trip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.trip-actions:empty {
+  display: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dialog                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.dialog__title {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.dialog__body {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }

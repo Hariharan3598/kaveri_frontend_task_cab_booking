@@ -1,0 +1,122 @@
+[
+  {
+    "id": "drv-001",
+    "name": "Ravi Kumar",
+    "phone": "+91 98400 11223",
+    "rating": 4.8,
+    "vehicle": { "model": "Bajaj RE", "plateNumber": "TN 01 AB 1234", "color": "Yellow" },
+    "rideTypeId": "AUTO",
+    "isAvailable": true,
+    "currentLocation": { "latitude": 13.079, "longitude": 80.2701 }
+  },
+  {
+    "id": "drv-002",
+    "name": "Murugan S",
+    "phone": "+91 98401 22334",
+    "rating": 4.5,
+    "vehicle": { "model": "Piaggio Ape", "plateNumber": "TN 02 CD 5678", "color": "Yellow" },
+    "rideTypeId": "AUTO",
+    "isAvailable": true,
+    "currentLocation": { "latitude": 13.0395, "longitude": 80.2388 }
+  },
+  {
+    "id": "drv-003",
+    "name": "Anand Raj",
+    "phone": "+91 98402 33445",
+    "rating": 4.2,
+    "vehicle": { "model": "Bajaj Maxima", "plateNumber": "TN 03 EF 9012", "color": "Yellow" },
+    "rideTypeId": "AUTO",
+    "isAvailable": false,
+    "currentLocation": { "latitude": 12.98, "longitude": 80.2185 }
+  },
+  {
+    "id": "drv-004",
+    "name": "Priya Lakshmi",
+    "phone": "+91 98403 44556",
+    "rating": 4.9,
+    "vehicle": { "model": "Maruti Swift", "plateNumber": "TN 04 GH 3456", "color": "White" },
+    "rideTypeId": "MINI",
+    "isAvailable": true,
+    "currentLocation": { "latitude": 13.0442, "longitude": 80.2365 }
+  },
+  {
+    "id": "drv-005",
+    "name": "Karthik Nair",
+    "phone": "+91 98404 55667",
+    "rating": 4.6,
+    "vehicle": { "model": "Hyundai Santro", "plateNumber": "TN 05 IJ 7890", "color": "Silver" },
+    "rideTypeId": "MINI",
+    "isAvailable": true,
+    "currentLocation": { "latitude": 13.0071, "longitude": 80.2551 }
+  },
+  {
+    "id": "drv-006",
+    "name": "Vignesh P",
+    "phone": "+91 98405 66778",
+    "rating": 4.1,
+    "vehicle": { "model": "Tata Tiago", "plateNumber": "TN 06 KL 2345", "color": "Blue" },
+    "rideTypeId": "MINI",
+    "isAvailable": false,
+    "currentLocation": { "latitude": 12.9255, "longitude": 80.1042 }
+  },
+  {
+    "id": "drv-007",
+    "name": "Suresh Babu",
+    "phone": "+91 98406 77889",
+    "rating": 4.7,
+    "vehicle": { "model": "Honda City", "plateNumber": "TN 07 MN 6789", "color": "Black" },
+    "rideTypeId": "SEDAN",
+    "isAvailable": true,
+    "currentLocation": { "latitude": 12.9968, "longitude": 80.1744 }
+  },
+  {
+    "id": "drv-008",
+    "name": "Deepa Shankar",
+    "phone": "+91 98407 88990",
+    "rating": 4.9,
+    "vehicle": { "model": "Hyundai Verna", "plateNumber": "TN 08 OP 0123", "color": "Grey" },
+    "rideTypeId": "SEDAN",
+    "isAvailable": true,
+    "currentLocation": { "latitude": 13.0836, "longitude": 80.2119 }
+  },
+  {
+    "id": "drv-009",
+    "name": "Ganesh Iyer",
+    "phone": "+91 98408 99001",
+    "rating": 4.3,
+    "vehicle": { "model": "Maruti Ciaz", "plateNumber": "TN 09 QR 4567", "color": "White" },
+    "rideTypeId": "SEDAN",
+    "isAvailable": false,
+    "currentLocation": { "latitude": 13.0512, "longitude": 80.281 }
+  },
+  {
+    "id": "drv-010",
+    "name": "Arjun Menon",
+    "phone": "+91 98409 00112",
+    "rating": 4.8,
+    "vehicle": { "model": "Toyota Innova", "plateNumber": "TN 10 ST 8901", "color": "Silver" },
+    "rideTypeId": "SUV",
+    "isAvailable": true,
+    "currentLocation": { "latitude": 12.9032, "longitude": 80.2261 }
+  },
+  {
+    "id": "drv-011",
+    "name": "Fathima Begum",
+    "phone": "+91 98410 11223",
+    "rating": 4.6,
+    "vehicle": { "model": "Mahindra XUV700", "plateNumber": "TN 11 UV 2345", "color": "Red" },
+    "rideTypeId": "SUV",
+    "isAvailable": true,
+    "currentLocation": { "latitude": 13.0102, "longitude": 80.2233 }
+  },
+  {
+    "id": "drv-012",
+    "name": "Selvam R",
+    "phone": "+91 98411 22334",
+    "rating": 4.0,
+    "vehicle": { "model": "Toyota Fortuner", "plateNumber": "TN 12 WX 6789", "color": "Black" },
+    "rideTypeId": "SUV",
+    "isAvailable": false,
+    "currentLocation": { "latitude": 12.9788, "longitude": 80.2199 }
+  }
+]

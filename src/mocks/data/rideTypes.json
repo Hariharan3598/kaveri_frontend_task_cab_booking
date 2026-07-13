@@ -1,0 +1,50 @@
+[
+  {
+    "id": "AUTO",
+    "label": "Auto",
+    "description": "Three-wheeler. Cheapest option for short city hops.",
+    "capacity": 3,
+    "baseFare": 30,
+    "perKmRate": 15,
+    "perMinuteRate": 1,
+    "minimumFare": 40,
+    "surgeMultiplier": 1,
+    "etaMinutes": 3
+  },
+  {
+    "id": "MINI",
+    "label": "Mini",
+    "description": "Compact hatchback. Comfortable and economical.",
+    "capacity": 4,
+    "baseFare": 50,
+    "perKmRate": 12,
+    "perMinuteRate": 1.5,
+    "minimumFare": 70,
+    "surgeMultiplier": 1,
+    "etaMinutes": 4
+  },
+  {
+    "id": "SEDAN",
+    "label": "Sedan",
+    "description": "Extra legroom and boot space. Ideal for airport runs.",
+    "capacity": 4,
+    "baseFare": 70,
+    "perKmRate": 16,
+    "perMinuteRate": 2,
+    "minimumFare": 100,
+    "surgeMultiplier": 1.2,
+    "etaMinutes": 5
+  },
+  {
+    "id": "SUV",
+    "label": "SUV",
+    "description": "Seats six with luggage. Best for groups and long trips.",
+    "capacity": 6,
+    "baseFare": 100,
+    "perKmRate": 22,
+    "perMinuteRate": 2.5,
+    "minimumFare": 150,
+    "surgeMultiplier": 1.5,
+    "etaMinutes": 8
+  }
+]

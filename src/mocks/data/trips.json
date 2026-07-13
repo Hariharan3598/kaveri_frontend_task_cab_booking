@@ -1,0 +1,47 @@
+[
+  {
+    "id": "trip-seed-001",
+    "pickupId": "loc-anna-nagar",
+    "dropId": "loc-chennai-airport",
+    "rideTypeId": "SEDAN",
+    "status": "COMPLETED",
+    "driverId": "drv-008",
+    "createdAtMinutesAgo": 4320
+  },
+  {
+    "id": "trip-seed-002",
+    "pickupId": "loc-t-nagar",
+    "dropId": "loc-marina-beach",
+    "rideTypeId": "AUTO",
+    "status": "COMPLETED",
+    "driverId": "drv-002",
+    "createdAtMinutesAgo": 2880
+  },
+  {
+    "id": "trip-seed-003",
+    "pickupId": "loc-velachery",
+    "dropId": "loc-sholinganallur",
+    "rideTypeId": "MINI",
+    "status": "CANCELLED",
+    "driverId": "drv-005",
+    "createdAtMinutesAgo": 1440
+  },
+  {
+    "id": "trip-seed-004",
+    "pickupId": "loc-tambaram",
+    "dropId": "loc-chennai-central",
+    "rideTypeId": "SUV",
+    "status": "NO_DRIVER_FOUND",
+    "driverId": null,
+    "createdAtMinutesAgo": 600
+  },
+  {
+    "id": "trip-seed-005",
+    "pickupId": "loc-guindy",
+    "dropId": "loc-adyar",
+    "rideTypeId": "MINI",
+    "status": "COMPLETED",
+    "driverId": "drv-004",
+    "createdAtMinutesAgo": 180
+  }
+]

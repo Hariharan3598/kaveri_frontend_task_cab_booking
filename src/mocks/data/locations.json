@@ -1,0 +1,62 @@
+[
+  {
+    "id": "loc-chennai-central",
+    "name": "Chennai Central",
+    "address": "Chennai Central Railway Station, Park Town, Chennai 600003",
+    "coordinates": { "latitude": 13.0827, "longitude": 80.2757 }
+  },
+  {
+    "id": "loc-chennai-airport",
+    "name": "Chennai International Airport",
+    "address": "Meenambakkam, Chennai 600027",
+    "coordinates": { "latitude": 12.9941, "longitude": 80.1709 }
+  },
+  {
+    "id": "loc-t-nagar",
+    "name": "T. Nagar",
+    "address": "Panagal Park, Theyagaraya Nagar, Chennai 600017",
+    "coordinates": { "latitude": 13.0418, "longitude": 80.2341 }
+  },
+  {
+    "id": "loc-marina-beach",
+    "name": "Marina Beach",
+    "address": "Marina Beach Road, Triplicane, Chennai 600005",
+    "coordinates": { "latitude": 13.05, "longitude": 80.2824 }
+  },
+  {
+    "id": "loc-guindy",
+    "name": "Guindy",
+    "address": "Guindy Industrial Estate, Chennai 600032",
+    "coordinates": { "latitude": 13.0067, "longitude": 80.2206 }
+  },
+  {
+    "id": "loc-velachery",
+    "name": "Velachery",
+    "address": "Velachery Main Road, Chennai 600042",
+    "coordinates": { "latitude": 12.9791, "longitude": 80.221 }
+  },
+  {
+    "id": "loc-sholinganallur",
+    "name": "Sholinganallur",
+    "address": "Rajiv Gandhi Salai (OMR), Sholinganallur, Chennai 600119",
+    "coordinates": { "latitude": 12.901, "longitude": 80.2279 }
+  },
+  {
+    "id": "loc-anna-nagar",
+    "name": "Anna Nagar",
+    "address": "2nd Avenue, Anna Nagar, Chennai 600040",
+    "coordinates": { "latitude": 13.085, "longitude": 80.2101 }
+  },
+  {
+    "id": "loc-adyar",
+    "name": "Adyar",
+    "address": "Lattice Bridge Road, Adyar, Chennai 600020",
+    "coordinates": { "latitude": 13.0067, "longitude": 80.257 }
+  },
+  {
+    "id": "loc-tambaram",
+    "name": "Tambaram",
+    "address": "Grand Southern Trunk Road, Tambaram, Chennai 600045",
+    "coordinates": { "latitude": 12.9249, "longitude": 80.1 }
+  }
+]
