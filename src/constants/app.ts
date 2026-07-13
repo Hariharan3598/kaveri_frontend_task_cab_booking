@@ -12,15 +12,15 @@ export const MOCK_LATENCY_MAX_MS = 800
 /**
  * Probability (0–1) that a mock API call fails with a network error.
  *
- * Deliberately above 0 so the error path is a real, reachable state rather than
- * dead code. Kept low because it compounds: opening the app issues three calls
- * (trips, locations, ride types), so the chance of *something* failing on first
- * paint is roughly three times this number.
+ * Defaults to 0 so the app behaves predictably. The error and retry states are
+ * fully implemented and are reachable by raising this value — set it to, say,
+ * 0.3 to see the retry flows.
  *
- * Set to 0 to disable simulated failures entirely; raise it to exercise the
- * error and retry states on demand.
+ * Note that it compounds: opening the app issues three calls (trips, locations,
+ * ride types), so the chance of *something* failing on first paint is roughly
+ * three times this number.
  */
-export const MOCK_FAILURE_RATE = 0.05
+export const MOCK_FAILURE_RATE = 0
 
 /** How long the mock driver search runs before returning a result, in milliseconds. */
 export const DRIVER_SEARCH_DURATION_MS = 2500
